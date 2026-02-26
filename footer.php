@@ -1,5 +1,5 @@
 <footer class="site-footer">
-    <?php if (is_page('brogram')) : ?>
+    <?php if (is_page(['brogram', 'brogram-intro'])) : ?>
         <p>Built by <a href="https://dannysickels.com/" target="_blank" rel="noopener noreferrer">Danny Sickels</a></p>
     <?php else : ?>
         <p>footer</p>
