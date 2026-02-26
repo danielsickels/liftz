@@ -243,6 +243,124 @@ body.brogram-page a:focus {
     color: var(--brogram-link);
 }
 
+/* Workout detail view */
+.brogram-main--workout {
+    max-width: 1050px;
+}
+
+.brogram-workout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 2rem;
+}
+
+.brogram-workout__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.brogram-workout__back {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.brogram-workout__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brogram-workout__day {
+    font-weight: 600;
+    color: var(--brogram-link);
+}
+
+.brogram-workout__type {
+    font-size: 1.7rem;
+}
+
+.brogram-workout__table {
+    display: grid;
+    grid-template-columns: 1fr auto auto 120px;
+    gap: 0.75rem 1rem;
+    align-items: center;
+}
+
+.brogram-workout__row {
+    display: contents;
+}
+
+.brogram-workout__row--header .brogram-workout__cell {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--brogram-border);
+}
+
+.brogram-workout__cell {
+    padding: 0.5rem 0;
+}
+
+.brogram-workout__cell--name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.brogram-workout__cell--weight input {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    background: var(--brogram-bg-muted);
+    border: 1px solid var(--brogram-border-secondary);
+    border-radius: var(--brogram-radius);
+    font-size: 1rem;
+}
+
+.brogram-workout__cell--weight input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.brogram-workout__help {
+    background: none;
+    border: none;
+    padding: 0 0.5rem;
+    color: var(--brogram-link);
+    cursor: help;
+}
+
+.brogram-workout__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.brogram-workout__btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--brogram-bg);
+    border: 1.5px solid var(--brogram-border-secondary);
+    border-radius: var(--brogram-radius);
+    color: var(--brogram-text);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.brogram-workout__btn:hover {
+    border-color: var(--brogram-link);
+}
+
+.brogram-workout__btn--primary {
+    background: var(--brogram-link);
+    color: var(--brogram-bg);
+    border-color: var(--brogram-link);
+}
+
+.brogram-workout__btn--primary:hover {
+    opacity: 0.9;
+}
+
 /* Responsive */
 @media (min-width: 640px) {
     body.brogram-page {

@@ -12,8 +12,14 @@ if (empty($workoutProgram)) {
     return;
 }
 
-// Phase 5 will add persistence. For now, treat all as completed so all cards are unlocked.
-$completed_workouts = array_keys($workoutProgram);
+$completed_workouts = [];
+if (!empty($_SESSION['brogram'])) {
+    foreach ($_SESSION['brogram'] as $idx => $data) {
+        if (!empty($data['isComplete'])) {
+            $completed_workouts[] = $idx;
+        }
+    }
+}
 ?>
 
 <div class="brogram-grid">

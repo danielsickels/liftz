@@ -6,6 +6,53 @@
 require get_template_directory() . '/inc/workout-data.php';
 
 /**
+ * Start session for Brogram progress (Phase 5 will add user meta for logged-in users)
+ */
+add_action('init', function () {
+    if (!session_id() && !headers_sent()) {
+        session_start();
+    }
+}, 1);
+
+/**
+ * Handle Brogram form submission (Save & Exit / Complete)
+ */
+add_action('template_redirect', function () {
+    if (!is_page('brogram') || $_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['brogram_nonce']) || empty($_POST['brogram_action'])) {
+        return;
+    }
+
+    $workout_index = isset($_GET['workout']) ? (int) $_GET['workout'] : -1;
+    if ($workout_index < 0 || $workout_index > 29) {
+        wp_safe_redirect(get_permalink());
+        exit;
+    }
+
+    if (!wp_verify_nonce($_POST['brogram_nonce'], 'brogram_save_' . $workout_index)) {
+        wp_safe_redirect(get_permalink());
+        exit;
+    }
+
+    $weights = [];
+    if (!empty($_POST['weights']) && is_array($_POST['weights'])) {
+        foreach ($_POST['weights'] as $name => $val) {
+            $weights[sanitize_text_field($name)] = sanitize_text_field($val);
+        }
+    }
+
+    if (!isset($_SESSION['brogram'])) {
+        $_SESSION['brogram'] = [];
+    }
+    $_SESSION['brogram'][$workout_index] = [
+        'weights' => $weights,
+        'isComplete' => ($_POST['brogram_action'] === 'complete'),
+    ];
+
+    wp_safe_redirect(get_permalink());
+    exit;
+});
+
+/**
  * Add body class for Brogram page (used for scoped CSS)
  */
 add_filter('body_class', function ($classes) {
