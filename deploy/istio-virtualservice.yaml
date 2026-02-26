@@ -1,0 +1,25 @@
+# VirtualService routes brogram.dannysickels.com to WordPress
+# Requires: existing Istio Gateway with *.dannysickels.com (e.g. from danny-portfolio)
+# Apply after: helm install brogram oci://registry-1.docker.io/bitnamicharts/wordpress -f deploy/values.yaml -n brogram --create-namespace
+#
+# kubectl apply -f deploy/istio-virtualservice.yaml
+
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: brogram-wordpress
+  namespace: danny-portfolio  # same namespace as the Gateway
+spec:
+  hosts:
+    - brogram.dannysickels.com
+  gateways:
+    - danny-portfolio/danny-portfolio-gateway
+  http:
+    - match:
+        - uri:
+            prefix: "/"
+      route:
+        - destination:
+            host: brogram-wordpress.brogram.svc.cluster.local
+            port:
+              number: 80

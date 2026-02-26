@@ -55,6 +55,9 @@ add_filter('pre_http_request', function ($preempt, $args, $url) {
     return $preempt;
 }, 0, 3);
 
+/**
+ * Handle Brogram form submission (Save & Exit / Complete)
+ */
 add_action('template_redirect', function () {
     if (!is_page('brogram') || $_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['brogram_nonce']) || empty($_POST['brogram_action'])) {
         return;
@@ -89,6 +92,9 @@ add_action('template_redirect', function () {
     exit;
 });
 
+/**
+ * Add body class for Brogram page (used for scoped CSS)
+ */
 add_filter('body_class', function ($classes) {
     if (is_page(['brogram', 'brogram-intro'])) {
         $classes[] = 'brogram-page';
@@ -96,18 +102,35 @@ add_filter('body_class', function ($classes) {
     return $classes;
 });
 
+/**
+ * Shortcode: [brogram_intro]
+ * Outputs the Brogram hero/intro content (benefits, rules, training plan).
+ *
+ * @param array $atts Shortcode attributes (unused).
+ * @return string HTML output.
+ */
 add_shortcode('brogram_intro', function ($atts) {
     ob_start();
     get_template_part('template-parts/brogram', 'intro');
     return ob_get_clean();
 });
 
+/**
+ * Shortcode: [brogram_grid]
+ * Placeholder for the 30-workout grid.
+ *
+ * @param array $atts Shortcode attributes (unused).
+ * @return string HTML output.
+ */
 add_shortcode('brogram_grid', function ($atts) {
     ob_start();
     get_template_part('template-parts/brogram', 'grid');
     return ob_get_clean();
 });
 
+/**
+ * Enqueue Brogram styles only on the Brogram page
+ */
 add_action('wp_enqueue_scripts', function () {
     if (is_page(['brogram', 'brogram-intro'])) {
         wp_enqueue_style(
