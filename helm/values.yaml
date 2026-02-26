@@ -1,0 +1,26 @@
+# Brogram WordPress - deploy via Argo CD or: helm install brogram ./helm -n brogram --create-namespace -f helm/values.yaml
+
+wordpress:
+  wordpressUsername: dannyliftz
+  wordpressPassword: Dan
+  wordpressEmail: drsickels@gmail.com
+
+  ingress:
+    enabled: false
+
+  mariadb:
+    auth:
+      rootPassword: Dan
+      database: bitnami_wordpress
+      username: bn_wordpress
+      password: Dan
+    primary:
+      persistence:
+        enabled: true
+
+# Istio VirtualService - routes brogram.dannysickels.com to WordPress
+istio:
+  virtualService:
+    enabled: true
+    host: brogram.dannysickels.com
+    gateway: istio-system/danny-gateway
