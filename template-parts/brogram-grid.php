@@ -1,0 +1,51 @@
+<?php
+/**
+ * Template part for Brogram workout grid
+ * Renders all workout cards for users to select and track their progress(Push/Pull/Legs rotation).
+ *
+ * @package Liftz
+ */
+
+global $workoutProgram;
+
+if (empty($workoutProgram)) {
+    return;
+}
+
+// Phase 5 will add persistence. For now, treat all as completed so all cards are unlocked.
+$completed_workouts = array_keys($workoutProgram);
+?>
+
+<div class="brogram-grid">
+    <?php foreach ($workoutProgram as $workout_index => $workout) : ?>
+        <?php
+        $is_locked = ($workout_index > 0) && !in_array($workout_index - 1, $completed_workouts);
+        $type = ($workout_index % 3 === 0) ? 'Push' : (($workout_index % 3 === 1) ? 'Pull' : 'Legs');
+        $day_num = sprintf('%02d', $workout_index + 1);
+
+        $icon_class = ($workout_index % 3 === 0) ? 'fa-dumbbell' : (($workout_index % 3 === 1) ? 'fa-weight-hanging' : 'fa-bolt');
+        $workout_url = add_query_arg('workout', $workout_index, get_permalink());
+        ?>
+        <?php if ($is_locked) : ?>
+            <div class="brogram-card brogram-card--locked" aria-disabled="true">
+                <div class="brogram-card__header">
+                    <span class="brogram-card__day">Day <?php echo esc_html($day_num); ?></span>
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                </div>
+                <div class="brogram-card__header">
+                    <h4 class="brogram-card__type"><?php echo esc_html($type); ?></h4>
+                </div>
+            </div>
+        <?php else : ?>
+            <a href="<?php echo esc_url($workout_url); ?>" class="brogram-card brogram-card--unlocked">
+                <div class="brogram-card__header">
+                    <span class="brogram-card__day">Day <?php echo esc_html($day_num); ?></span>
+                    <i class="fa-solid <?php echo esc_attr($icon_class); ?>" aria-hidden="true"></i>
+                </div>
+                <div class="brogram-card__header">
+                    <h4 class="brogram-card__type"><?php echo esc_html($type); ?></h4>
+                </div>
+            </a>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>

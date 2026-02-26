@@ -54,12 +54,58 @@ body.brogram-page .site-footer {
 
 body.brogram-page .site-header {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+body.brogram-page .site-header .site-header__brand {
+    display: flex;
     flex-direction: column;
     gap: 0.375rem;
 }
 
 body.brogram-page .site-header .site-title {
     width: fit-content;
+}
+
+/* Header navigation - top right */
+.brogram-nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.brogram-nav__link {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background: var(--brogram-bg);
+    border: 1.5px solid var(--brogram-border-secondary);
+    border-radius: var(--brogram-radius);
+    color: var(--brogram-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.brogram-nav__link:hover,
+.brogram-nav__link:focus {
+    border-color: var(--brogram-link);
+    color: var(--brogram-link);
+}
+
+body.brogram-page .brogram-nav__link--active,
+body.brogram-page .brogram-nav__link--active:hover,
+body.brogram-page .brogram-nav__link--active:focus {
+    background: var(--brogram-link);
+    color: var(--brogram-bg);
+    border-color: var(--brogram-link);
+}
+
+body.brogram-page .brogram-nav__link--active:hover,
+body.brogram-page .brogram-nav__link--active:focus {
+    opacity: 0.9;
 }
 
 body.brogram-page .brogram-main {
@@ -139,6 +185,64 @@ body.brogram-page a:focus {
     text-decoration: none;
 }
 
+/* Workout grid */
+.brogram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-top: 3rem;
+}
+
+.brogram-main--grid {
+    max-width: 1050px;
+}
+
+.brogram-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--brogram-bg-muted);
+    border: 1px solid var(--brogram-border);
+    border-radius: var(--brogram-radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.brogram-card--unlocked:hover,
+.brogram-card--unlocked:focus {
+    border-color: var(--brogram-link);
+    box-shadow: 0 0 0 2px var(--brogram-link);
+}
+
+.brogram-card--locked {
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.brogram-card__header {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brogram-card__day,
+.brogram-card__type {
+    font-weight: 600;
+    color: var(--brogram-link);
+}
+
+.brogram-card__day {
+    font-size: 1rem;
+}
+
+.brogram-card .fa-solid {
+    color: var(--brogram-link);
+}
+
 /* Responsive */
 @media (min-width: 640px) {
     body.brogram-page {
@@ -154,5 +258,15 @@ body.brogram-page a:focus {
 
     .brogram-rule-item p:first-of-type {
         min-width: 105px;
+    }
+
+    .brogram-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .brogram-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 }

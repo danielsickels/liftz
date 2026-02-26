@@ -36,7 +36,9 @@ add_shortcode('brogram_intro', function ($atts) {
  * @return string HTML output.
  */
 add_shortcode('brogram_grid', function ($atts) {
-    return '<p class="brogram-grid-placeholder">Workout Grid coming soon!</p>';
+    ob_start();
+    get_template_part('template-parts/brogram', 'grid');
+    return ob_get_clean();
 });
 
 /**
@@ -49,6 +51,12 @@ add_action('wp_enqueue_scripts', function () {
             get_template_directory_uri() . '/brogram.css',
             [],
             filemtime(get_template_directory() . '/brogram.css')
+        );
+        wp_enqueue_style(
+            'font-awesome',
+            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+            [],
+            '6.7.2'
         );
     }
 });
