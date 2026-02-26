@@ -7,6 +7,9 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php if (is_page(['brogram', 'brogram-intro'])) : ?>
+<a href="#brogram-main" class="skip-link">Skip to main content</a>
+<?php endif; ?>
 <header class="site-header">
     <?php if (is_page(['brogram', 'brogram-intro'])) : ?>
         <div class="site-header__brand">

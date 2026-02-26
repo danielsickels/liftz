@@ -53,7 +53,7 @@ $grid_url = get_permalink();
                         <span><?php echo esc_html(($i + 1) . '. ' . $ex['name']); ?></span>
                         <?php $desc = $exerciseDescriptions[$ex['name']] ?? ''; ?>
                         <?php if ($desc) : ?>
-                            <button type="button" class="brogram-workout__help" title="<?php echo esc_attr($desc); ?>" aria-label="Exercise description"><i class="fa-regular fa-circle-question"></i></button>
+                            <button type="button" class="brogram-workout__help" data-exercise-name="<?php echo esc_attr($ex['name']); ?>" data-exercise-desc="<?php echo esc_attr($desc); ?>" aria-label="View description for <?php echo esc_attr($ex['name']); ?>"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
                         <?php endif; ?>
                     </div>
                     <div class="brogram-workout__cell"><?php echo esc_html($ex['sets']); ?></div>
@@ -76,7 +76,7 @@ $grid_url = get_permalink();
                         <span><?php echo esc_html(($i + 1) . '. ' . $ex['name']); ?></span>
                         <?php $desc = $exerciseDescriptions[$ex['name']] ?? ''; ?>
                         <?php if ($desc) : ?>
-                            <button type="button" class="brogram-workout__help" title="<?php echo esc_attr($desc); ?>" aria-label="Exercise description"><i class="fa-regular fa-circle-question"></i></button>
+                            <button type="button" class="brogram-workout__help" data-exercise-name="<?php echo esc_attr($ex['name']); ?>" data-exercise-desc="<?php echo esc_attr($desc); ?>" aria-label="View description for <?php echo esc_attr($ex['name']); ?>"><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button>
                         <?php endif; ?>
                     </div>
                     <div class="brogram-workout__cell"><?php echo esc_html($ex['sets']); ?></div>

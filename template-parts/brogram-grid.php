@@ -42,7 +42,7 @@ foreach ($brogram_data as $idx => $data) {
         $workout_url = add_query_arg('workout', $workout_index, get_permalink());
         ?>
         <?php if ($is_locked) : ?>
-            <div class="brogram-card brogram-card--locked" aria-disabled="true">
+            <div class="brogram-card brogram-card--locked" aria-disabled="true" aria-label="Day <?php echo esc_attr($day_num); ?> <?php echo esc_attr($type); ?> – locked until previous workout is completed">
                 <div class="brogram-card__header">
                     <span class="brogram-card__day">Day <?php echo esc_html($day_num); ?></span>
                     <i class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -52,7 +52,7 @@ foreach ($brogram_data as $idx => $data) {
                 </div>
             </div>
         <?php else : ?>
-            <a href="<?php echo esc_url($workout_url); ?>" class="brogram-card brogram-card--unlocked">
+            <a href="<?php echo esc_url($workout_url); ?>" class="brogram-card brogram-card--unlocked" aria-label="Day <?php echo esc_attr($day_num); ?> <?php echo esc_attr($type); ?> workout">
                 <div class="brogram-card__header">
                     <span class="brogram-card__day">Day <?php echo esc_html($day_num); ?></span>
                     <i class="fa-solid <?php echo esc_attr($icon_class); ?>" aria-hidden="true"></i>

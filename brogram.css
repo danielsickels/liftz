@@ -29,6 +29,39 @@
     }
 }
 
+/* Skip link - visible on focus for keyboard users */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1.5rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--brogram-link);
+    color: var(--brogram-bg);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--brogram-radius);
+    z-index: 9999;
+    transition: top 0.2s;
+}
+.skip-link:focus {
+    top: 1.5rem;
+    outline: 3px solid var(--brogram-gradient-end);
+    outline-offset: 2px;
+}
+
+/* Screen reader only - hide visually, keep for assistive tech */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* Layout - only when Brogram page (1.5x scale) */
 body.brogram-page {
     padding: 1.5rem 0;
@@ -91,9 +124,15 @@ body.brogram-page .site-header .site-title {
 }
 
 .brogram-nav__link:hover,
-.brogram-nav__link:focus {
+.brogram-nav__link:focus,
+.brogram-nav__link:focus-visible {
     border-color: var(--brogram-link);
     color: var(--brogram-link);
+}
+
+.brogram-nav__link:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
 }
 
 body.brogram-page .brogram-nav__link--active,
@@ -196,6 +235,11 @@ body.brogram-page a:focus {
     font-weight: 600;
 }
 
+.brogram-guest-notice a:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
+}
+
 /* Workout grid */
 .brogram-grid {
     display: grid;
@@ -222,9 +266,15 @@ body.brogram-page a:focus {
 }
 
 .brogram-card--unlocked:hover,
-.brogram-card--unlocked:focus {
+.brogram-card--unlocked:focus,
+.brogram-card--unlocked:focus-visible {
     border-color: var(--brogram-link);
     box-shadow: 0 0 0 2px var(--brogram-link);
+}
+
+.brogram-card--unlocked:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
 }
 
 .brogram-card--locked {
@@ -337,7 +387,19 @@ body.brogram-page a:focus {
     border: none;
     padding: 0 0.5rem;
     color: var(--brogram-link);
-    cursor: help;
+    cursor: pointer;
+}
+
+.brogram-workout__help:hover,
+.brogram-workout__help:focus,
+.brogram-workout__help:focus-visible {
+    color: var(--brogram-gradient-start);
+}
+
+.brogram-workout__help:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 .brogram-workout__actions {
@@ -358,8 +420,14 @@ body.brogram-page a:focus {
     transition: border-color 0.2s, background 0.2s;
 }
 
-.brogram-workout__btn:hover {
+.brogram-workout__btn:hover,
+.brogram-workout__btn:focus-visible {
     border-color: var(--brogram-link);
+}
+
+.brogram-workout__btn:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
 }
 
 .brogram-workout__btn--primary {
@@ -368,8 +436,90 @@ body.brogram-page a:focus {
     border-color: var(--brogram-link);
 }
 
-.brogram-workout__btn--primary:hover {
+.brogram-workout__btn--primary:hover,
+.brogram-workout__btn--primary:focus-visible {
     opacity: 0.9;
+}
+
+.brogram-workout__btn--primary:focus-visible {
+    outline: 3px solid var(--brogram-bg);
+    outline-offset: 2px;
+}
+
+.brogram-workout__back:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
+}
+
+/* Exercise modal */
+.brogram-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.brogram-modal.is-open {
+    display: flex;
+}
+
+.brogram-modal__dialog {
+    background: var(--brogram-bg);
+    border: 1px solid var(--brogram-border-secondary);
+    border-radius: var(--brogram-radius);
+    max-width: 480px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.brogram-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--brogram-border);
+}
+
+.brogram-modal__title {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.brogram-modal__close {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    color: var(--brogram-text);
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.brogram-modal__close:hover,
+.brogram-modal__close:focus-visible {
+    color: var(--brogram-link);
+}
+
+.brogram-modal__close:focus-visible {
+    outline: 3px solid var(--brogram-link);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.brogram-modal__body {
+    padding: 1.25rem 1.5rem;
+}
+
+.brogram-modal__body p {
+    margin: 0;
+    line-height: 1.6;
 }
 
 /* Responsive */

@@ -6,8 +6,8 @@
  * @package Liftz
  */
 ?>
-<section class="brogram-hero">
-    <h2 class="brogram-hero-intro">Complete this training program if you want to ...</h2>
+<section class="brogram-hero" aria-labelledby="brogram-intro-heading">
+    <h2 id="brogram-intro-heading" class="brogram-hero-intro">Complete this training program if you want to ...</h2>
     <ol class="brogram-benefits-list">
         <li>Follow a simple program with guaranteed results</li>
         <li>Get fit, healthy, strong and shredded</li>

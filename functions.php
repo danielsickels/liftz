@@ -104,5 +104,12 @@ add_action('wp_enqueue_scripts', function () {
             [],
             '6.7.2'
         );
+        wp_enqueue_script(
+            'liftz-brogram',
+            get_template_directory_uri() . '/brogram.js',
+            [],
+            filemtime(get_template_directory() . '/brogram.js'),
+            true
+        );
     }
 });
