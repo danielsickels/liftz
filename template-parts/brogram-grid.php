@@ -12,15 +12,24 @@ if (empty($workoutProgram)) {
     return;
 }
 
+$brogram_data = brogram_get_data();
 $completed_workouts = [];
-if (!empty($_SESSION['brogram'])) {
-    foreach ($_SESSION['brogram'] as $idx => $data) {
-        if (!empty($data['isComplete'])) {
-            $completed_workouts[] = $idx;
-        }
+foreach ($brogram_data as $idx => $data) {
+    if (!empty($data['isComplete'])) {
+        $completed_workouts[] = $idx;
     }
 }
 ?>
+
+<?php if (!is_user_logged_in()) : ?>
+    <p class="brogram-guest-notice">
+        <a href="<?php echo esc_url(wp_login_url(get_permalink())); ?>">Log in</a>
+        <?php if (get_option('users_can_register')) : ?>
+            or <a href="<?php echo esc_url(wp_registration_url()); ?>">register</a>
+        <?php endif; ?>
+        to save your progress permanently.
+    </p>
+<?php endif; ?>
 
 <div class="brogram-grid">
     <?php foreach ($workoutProgram as $workout_index => $workout) : ?>

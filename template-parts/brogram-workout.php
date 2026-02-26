@@ -19,10 +19,8 @@ $type = ($workout_index % 3 === 0) ? 'Push' : (($workout_index % 3 === 1) ? 'Pul
 $day_num = sprintf('%02d', $workout_index + 1);
 $icon_class = ($workout_index % 3 === 0) ? 'fa-dumbbell' : (($workout_index % 3 === 1) ? 'fa-weight-hanging' : 'fa-bolt');
 
-$saved_weights = [];
-if (!empty($_SESSION['brogram'][$workout_index]['weights'])) {
-    $saved_weights = $_SESSION['brogram'][$workout_index]['weights'];
-}
+$brogram_data = brogram_get_data();
+$saved_weights = $brogram_data[$workout_index]['weights'] ?? [];
 
 $warmup = $workout['warmup'] ?? [];
 $workout_exercises = $workout['workout'] ?? [];

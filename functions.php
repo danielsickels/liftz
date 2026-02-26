@@ -4,9 +4,10 @@
  */
 
 require get_template_directory() . '/inc/workout-data.php';
+require get_template_directory() . '/inc/brogram-helpers.php';
 
 /**
- * Start session for Brogram progress (Phase 5 will add user meta for logged-in users)
+ * Start session for Brogram progress (guests only; logged-in users use user meta)
  */
 add_action('init', function () {
     if (!session_id() && !headers_sent()) {
@@ -40,13 +41,11 @@ add_action('template_redirect', function () {
         }
     }
 
-    if (!isset($_SESSION['brogram'])) {
-        $_SESSION['brogram'] = [];
-    }
-    $_SESSION['brogram'][$workout_index] = [
-        'weights' => $weights,
-        'isComplete' => ($_POST['brogram_action'] === 'complete'),
-    ];
+    brogram_save_workout(
+        $workout_index,
+        $weights,
+        $_POST['brogram_action'] === 'complete'
+    );
 
     wp_safe_redirect(get_permalink());
     exit;

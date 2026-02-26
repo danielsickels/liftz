@@ -41,6 +41,7 @@ body.brogram-page {
     font-family: "Eczar", serif;
     font-size: 1.3rem;
     line-height: 2.4rem;
+    overflow-x: hidden;
 }
 
 body.brogram-page .site-header,
@@ -183,6 +184,16 @@ body.brogram-page a {
 body.brogram-page a:hover,
 body.brogram-page a:focus {
     text-decoration: none;
+}
+
+/* Guest notice */
+.brogram-guest-notice {
+    padding: 1rem 0;
+    font-size: 1rem;
+}
+
+.brogram-guest-notice a {
+    font-weight: 600;
 }
 
 /* Workout grid */
