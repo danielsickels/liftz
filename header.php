@@ -7,4 +7,11 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header>header</header>
+<header class="site-header">
+    <?php if (is_page('brogram')) : ?>
+        <h1 class="site-title text-gradient">The Brogram</h1>
+        <p class="site-subtitle"><strong>The 30 Simple Workouts Program</strong></p>
+    <?php else : ?>
+        <p><?php bloginfo('name'); ?></p>
+    <?php endif; ?>
+</header>

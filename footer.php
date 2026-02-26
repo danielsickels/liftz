@@ -1,4 +1,10 @@
-<footer>footer</footer>
+<footer class="site-footer">
+    <?php if (is_page('brogram')) : ?>
+        <p>Built by <a href="https://dannysickels.com/" target="_blank" rel="noopener noreferrer">Danny Sickels</a></p>
+    <?php else : ?>
+        <p>footer</p>
+    <?php endif; ?>
+</footer>
 <?php wp_footer(); ?>
 </body>
 </html>

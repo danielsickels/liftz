@@ -1,0 +1,158 @@
+/**
+ * Brogram page styles
+ * Ported from React app (index.css + fanta.css)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Eczar:wght@400..800&family=Grenze:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap');
+
+/* Design system variables */
+:root {
+    --brogram-bg: #fff;
+    --brogram-bg-muted: #f8fafc;
+    --brogram-text: #030615;
+    --brogram-link: #2563eb;
+    --brogram-border: #f1f5f9;
+    --brogram-border-secondary: #bed1e7;
+    --brogram-gradient-start: #9580ff;
+    --brogram-gradient-end: #80ffea;
+    --brogram-radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brogram-bg: #05070f;
+        --brogram-bg-muted: #1a1e32;
+        --brogram-text: #fff;
+        --brogram-link: #60a5fa;
+        --brogram-border: #29325b;
+        --brogram-border-secondary: #323c71;
+    }
+}
+
+/* Layout - only when Brogram page (1.5x scale) */
+body.brogram-page {
+    padding: 1.5rem 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: var(--brogram-bg);
+    color: var(--brogram-text);
+    font-family: "Eczar", serif;
+    font-size: 1.3rem;
+    line-height: 2.4rem;
+}
+
+body.brogram-page .site-header,
+body.brogram-page .brogram-main,
+body.brogram-page .site-footer {
+    width: 100%;
+    max-width: 800px;
+    padding: 1.5rem;
+    margin: 0 auto;
+}
+
+body.brogram-page .site-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+body.brogram-page .site-header .site-title {
+    width: fit-content;
+}
+
+body.brogram-page .brogram-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+body.brogram-page .site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 0 3rem 0;
+    text-align: center;
+}
+
+/* Typography */
+body.brogram-page h1,
+body.brogram-page h2,
+body.brogram-page h3,
+body.brogram-page h4,
+body.brogram-page h5,
+body.brogram-page h6 {
+    font-family: "Grenze", serif;
+    width: fit-content;
+}
+
+body.brogram-page h1 { font-size: 2.8rem; line-height: 3.4rem; }
+body.brogram-page h2 { font-size: 2.25rem; line-height: 3rem; }
+body.brogram-page h3 { font-size: 1.875rem; line-height: 2.6rem; padding-top: 3rem; }
+body.brogram-page h4 { font-size: 1.7rem; line-height: 2.6rem; }
+body.brogram-page h5 { font-size: 1.5rem; line-height: 2.25rem; }
+
+body.brogram-page .brogram-hero h3:first-of-type {
+    padding-top: 0;
+}
+
+/* Gradient title */
+.text-gradient {
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(135deg, var(--brogram-gradient-start) 0, var(--brogram-gradient-end) 100%);
+    background-size: 100%;
+}
+
+/* Hero section */
+.brogram-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.brogram-benefits-list,
+.brogram-rules-list {
+    list-style-position: inside;
+    padding-left: 1.5rem;
+}
+
+.brogram-rule-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.brogram-rule-item p:first-of-type {
+    min-width: 90px;
+}
+
+body.brogram-page a {
+    color: var(--brogram-link);
+}
+
+body.brogram-page a:hover,
+body.brogram-page a:focus {
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+    body.brogram-page {
+        gap: 3rem;
+        padding: 3rem 0;
+        font-size: 1.5rem;
+        line-height: 2.25rem;
+    }
+
+    body.brogram-page h1 { font-size: 3.4rem; line-height: 3.75rem; }
+    body.brogram-page h2 { font-size: 2.8rem; line-height: 3.4rem; }
+    body.brogram-page h3 { font-size: 2.25rem; line-height: 3rem; }
+
+    .brogram-rule-item p:first-of-type {
+        min-width: 105px;
+    }
+}
