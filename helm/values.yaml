@@ -18,9 +18,11 @@ wordpress:
         - sh
         - -c
         - |
+          echo "sync-liftz-theme: copying theme from image to volume..."
           mkdir -p /bitnami/wordpress/wp-content/themes /emptydir/app-base-dir/wp-content/themes
           cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /bitnami/wordpress/wp-content/themes/
           cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /emptydir/app-base-dir/wp-content/themes/
+          echo "sync-liftz-theme: done. pre_http_request in theme:" && grep -l "pre_http_request" /bitnami/wordpress/wp-content/themes/liftz/functions.php || echo "WARN: pre_http_request NOT FOUND"
       volumeMounts:
         - name: wordpress-data
           mountPath: /bitnami/wordpress
