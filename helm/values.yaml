@@ -10,14 +10,14 @@ wordpress:
   image:
     registry: ghcr.io
     repository: shoebox-studios/dannyliftz-wp
-    tag: latest
+    tag: Poop1
     pullPolicy: Always
 
   # Sync theme from image to both volume locations on each pod start.
   # Bitnami uses: emptyDir at /opt/bitnami/wordpress, PVC at /bitnami/wordpress.
   initContainers:
     - name: sync-liftz-theme
-      image: ghcr.io/shoebox-studios/dannyliftz-wp:latest
+      image: ghcr.io/shoebox-studios/dannyliftz-wp:Poop1
       imagePullPolicy: Always
       command:
         - sh
