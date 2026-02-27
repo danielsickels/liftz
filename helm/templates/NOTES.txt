@@ -1,5 +1,0 @@
-Brogram WordPress has been deployed.
-
-1. Ensure your Istio Gateway ({{ .Values.istio.virtualService.gateway }}) is configured for {{ .Values.istio.virtualService.host }}
-2. Get the WordPress URL: https://{{ .Values.istio.virtualService.host }}
-3. Login with the credentials from your values (wordpressUsername / wordpressPassword)

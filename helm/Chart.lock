@@ -1,6 +1,0 @@
-dependencies:
-- name: wordpress
-  repository: oci://registry-1.docker.io/bitnamicharts
-  version: 29.1.2
-digest: sha256:17d0a2e51989a5572dffdba916ca8fdf6d334afb1aefb7f9b95dfa54cb951b7b
-generated: "2026-02-27T00:53:36.064194979-05:00"

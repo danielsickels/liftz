@@ -6,54 +6,14 @@
 require get_template_directory() . '/inc/workout-data.php';
 require get_template_directory() . '/inc/brogram-helpers.php';
 
-// Source: https://stackoverflow.com/a/64631650 (Jagir bahesh, CC BY-SA 4.0, 2026-02-27)
-update_option('siteurl', 'https://brogram.dannysickels.com');
-update_option('home', 'https://brogram.dannysickels.com');
-
-add_filter('https_local_ssl_verify', '__return_false');
-
-add_action('wp', function () {
-    if (!is_page(['brogram', 'brogram-intro'])) {
-        return;
-    }
+/**
+ * Start session for Brogram progress (guests only; logged-in users use user meta)
+ */
+add_action('init', function () {
     if (!session_id() && !headers_sent()) {
         session_start();
     }
-});
-
-add_action('wp_footer', function () {
-    if (is_page(['brogram', 'brogram-intro']) && session_id()) {
-        session_write_close();
-    }
-}, 999);
-
-add_filter('pre_http_request', function ($preempt, $args, $url) {
-    static $in_loopback = false;
-    if ($in_loopback) {
-        return $preempt;
-    }
-
-    if (session_id()) {
-        session_write_close();
-    }
-
-    $site_host = parse_url(home_url(), PHP_URL_HOST);
-    $req_host = parse_url($url, PHP_URL_HOST);
-    if ($site_host && $req_host && strtolower($site_host) === strtolower($req_host)) {
-        $in_loopback = true;
-        $parsed = parse_url($url);
-        $path = $parsed['path'] ?? '/';
-        $query = isset($parsed['query']) ? '?' . $parsed['query'] : '';
-        $new_url = 'http://127.0.0.1:8080' . $path . $query;
-        $args['headers'] = array_merge($args['headers'] ?? [], ['Host' => $site_host]);
-        $args['sslverify'] = false;
-        $result = wp_remote_request($new_url, $args);
-        $in_loopback = false;
-        return $result;
-    }
-
-    return $preempt;
-}, 0, 3);
+}, 1);
 
 /**
  * Handle Brogram form submission (Save & Exit / Complete)
@@ -87,7 +47,6 @@ add_action('template_redirect', function () {
         $_POST['brogram_action'] === 'complete'
     );
 
-    session_write_close();
     wp_safe_redirect(get_permalink());
     exit;
 });

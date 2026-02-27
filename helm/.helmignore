@@ -1,5 +1,0 @@
-# Exclude non-chart files from helm package
-*.md
-*.lock
-.git/
-.gitignore
