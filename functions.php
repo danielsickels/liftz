@@ -7,6 +7,29 @@ require get_template_directory() . '/inc/workout-data.php';
 require get_template_directory() . '/inc/brogram-helpers.php';
 
 /**
+ * Disable SSL verification for loopback requests (127.0.0.1).
+ * Prevents "publishing failed" when WordPress/Site Health tests self-connect.
+ */
+add_filter('https_local_ssl_verify', '__return_false');
+
+/**
+ * Ensure correct scheme when behind TLS-terminating proxy (Istio).
+ * Wrong URLs break REST API communication and cause "publishing failed".
+ */
+add_filter('home_url', function ($url, $path, $orig_scheme, $blog_id) {
+    if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' && strpos($url, 'http://') === 0) {
+        return 'https://' . substr($url, 7);
+    }
+    return $url;
+}, 10, 4);
+add_filter('site_url', function ($url, $path, $orig_scheme, $blog_id) {
+    if (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' && strpos($url, 'http://') === 0) {
+        return 'https://' . substr($url, 7);
+    }
+    return $url;
+}, 10, 4);
+
+/**
  * Start session for Brogram progress (guests only; logged-in users use user meta).
  * Only on Brogram pages to avoid blocking REST API and loopback requests (Site Health, block editor).
  */
@@ -31,6 +54,11 @@ add_action('wp_footer', function () {
 /**
  * Before any outgoing HTTP request: close session (prevents loopback deadlock)
  * and rewrite loopback URL to 127.0.0.1 (pods often can't reach external hostname).
+ *
+ * Uses HTTP on port 8080 regardless of external scheme because:
+ * - Istio terminates TLS; backend receives HTTP.
+ * - HTTPS to 127.0.0.1:8443 can fail SSL verification (cert mismatch).
+ * Bitnami WordPress container listens on 8080 (HTTP) and 8443 (HTTPS).
  */
 add_filter('pre_http_request', function ($preempt, $args, $url) {
     static $in_loopback = false;
@@ -47,13 +75,11 @@ add_filter('pre_http_request', function ($preempt, $args, $url) {
     if ($site_host && $req_host && strtolower($site_host) === strtolower($req_host)) {
         $in_loopback = true;
         $parsed = parse_url($url);
-        $scheme = $parsed['scheme'] ?? 'http';
-        $port = $parsed['port'] ?? ('https' === $scheme ? 443 : 80);
-        $internal_port = (80 === $port) ? 8080 : ((443 === $port) ? 8443 : $port);
-        $new_url = ($parsed['scheme'] ?? 'http') . '://127.0.0.1:' . $internal_port
-            . ($parsed['path'] ?? '')
-            . (isset($parsed['query']) ? '?' . $parsed['query'] : '');
+        $path = $parsed['path'] ?? '/';
+        $query = isset($parsed['query']) ? '?' . $parsed['query'] : '';
+        $new_url = 'http://127.0.0.1:8080' . $path . $query;
         $args['headers'] = array_merge($args['headers'] ?? [], ['Host' => $site_host]);
+        $args['sslverify'] = false;
         $result = wp_remote_request($new_url, $args);
         $in_loopback = false;
         return $result;

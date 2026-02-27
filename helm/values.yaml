@@ -6,15 +6,16 @@ global:
     allowInsecureImages: true
 
 wordpress:
-  # Custom image with Liftz theme (built by GitHub Actions)
+  # Main container: default Bitnami image (custom image breaks wp-config)
+  # Theme: injected via init container from our custom image
   image:
-    registry: ghcr.io
-    repository: shoebox-studios/dannyliftz-wp
-    tag: Poop1
-    pullPolicy: Always
+    registry: registry-1.docker.io
+    repository: bitnami/wordpress
+    tag: latest
+    pullPolicy: IfNotPresent
 
-  # Sync theme from image to both volume locations on each pod start.
-  # Bitnami uses: emptyDir at /opt/bitnami/wordpress, PVC at /bitnami/wordpress.
+  # Copy Liftz theme from our custom image. Always to emptyDir; to PVC only when
+  # it's an existing install (has wp-config) so we don't trigger broken restore.
   initContainers:
     - name: sync-liftz-theme
       image: ghcr.io/shoebox-studios/dannyliftz-wp:Poop1
@@ -23,21 +24,40 @@ wordpress:
         - sh
         - -c
         - |
-          echo "sync-liftz-theme: copying theme from image to volume..."
-          mkdir -p /bitnami/wordpress/wp-content/themes /emptydir/app-base-dir/wp-content/themes
-          cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /bitnami/wordpress/wp-content/themes/
+          mkdir -p /emptydir/app-base-dir/wp-content/themes
           cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /emptydir/app-base-dir/wp-content/themes/
-          echo "sync-liftz-theme: done. pre_http_request in theme:" && grep -l "pre_http_request" /bitnami/wordpress/wp-content/themes/liftz/functions.php || echo "WARN: pre_http_request NOT FOUND"
+          if [ -f /bitnami/wordpress/wp-config.php ]; then
+            mkdir -p /bitnami/wordpress/wp-content/themes
+            cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /bitnami/wordpress/wp-content/themes/
+          fi
+          echo "sync-liftz-theme: done"
       volumeMounts:
+        - name: empty-dir
+          mountPath: /emptydir
         - name: wordpress-data
           mountPath: /bitnami/wordpress
           subPath: wordpress
-        - name: empty-dir
-          mountPath: /emptydir
 
   wordpressUsername: dannyliftz
   wordpressPassword: Dan
   wordpressEmail: drsickels@gmail.com
+
+  # Ensure correct URLs for REST API (article: wrong URLs break publishing)
+  # Required when behind TLS-terminating Istio; prevents "publishing failed"
+  wordpressExtraConfigContent: |
+    define('WP_HOME', 'https://brogram.dannysickels.com');
+    define('WP_SITEURL', 'https://brogram.dannysickels.com');
+    define('WP_MEMORY_LIMIT', '256M');
+
+  # Give WordPress more time to start (Bitnami install can take 60+ seconds)
+  livenessProbe:
+    enabled: true
+    initialDelaySeconds: 180
+    periodSeconds: 20
+  readinessProbe:
+    enabled: true
+    initialDelaySeconds: 120
+    periodSeconds: 20
 
   ingress:
     enabled: false
