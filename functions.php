@@ -7,13 +7,27 @@ require get_template_directory() . '/inc/workout-data.php';
 require get_template_directory() . '/inc/brogram-helpers.php';
 
 /**
- * Start session for Brogram progress (guests only; logged-in users use user meta)
+ * Start session for Brogram progress (guests only; logged-in users use user meta).
+ * Only on Brogram pages to avoid blocking REST API and loopback requests (Site Health, block editor).
  */
-add_action('init', function () {
+add_action('wp', function () {
+    if (!is_page(['brogram', 'brogram-intro'])) {
+        return;
+    }
     if (!session_id() && !headers_sent()) {
         session_start();
     }
-}, 1);
+});
+
+/**
+ * Close session after Brogram page renders (we're done reading).
+ * Releases the lock early; also helps if any late loopback runs.
+ */
+add_action('wp_footer', function () {
+    if (is_page(['brogram', 'brogram-intro']) && session_id()) {
+        session_write_close();
+    }
+}, 999);
 
 /**
  * Handle Brogram form submission (Save & Exit / Complete)
@@ -47,6 +61,7 @@ add_action('template_redirect', function () {
         $_POST['brogram_action'] === 'complete'
     );
 
+    session_write_close();
     wp_safe_redirect(get_permalink());
     exit;
 });
