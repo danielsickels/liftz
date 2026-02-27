@@ -8,6 +8,23 @@ wordpress:
     tag: latest
     pullPolicy: Always
 
+  # Sync theme from image to persisted volume on each pod start.
+  # The PVC overlays the image, so the theme must be copied to the volume.
+  initContainers:
+    - name: sync-liftz-theme
+      image: ghcr.io/shoebox-studios/dannyliftz-wp:latest
+      imagePullPolicy: Always
+      command:
+        - sh
+        - -c
+        - |
+          mkdir -p /bitnami/wordpress/wp-content/themes
+          cp -r /opt/bitnami/wordpress/wp-content/themes/liftz /bitnami/wordpress/wp-content/themes/
+      volumeMounts:
+        - name: wordpress-data
+          mountPath: /bitnami/wordpress
+          subPath: wordpress
+
   wordpressUsername: dannyliftz
   wordpressPassword: Dan
   wordpressEmail: drsickels@gmail.com
