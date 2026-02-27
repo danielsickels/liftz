@@ -1,0 +1,16 @@
+# Production Dockerfile for Brogram WordPress app (Liftz theme)
+# Extends Bitnami WordPress with the Liftz theme pre-installed
+
+FROM docker.io/bitnami/wordpress:latest
+
+# Bitnami runs as UID 1001
+USER root
+
+# Copy Liftz theme into WordPress themes directory
+# Theme folder must match WordPress theme slug (lowercase)
+COPY --chown=1001:1001 . /opt/bitnami/wordpress/wp-content/themes/liftz/
+
+# Restore non-root user
+USER 1001
+
+# Bitnami WordPress entrypoint is inherited; no CMD override needed

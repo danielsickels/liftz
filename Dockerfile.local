@@ -1,0 +1,7 @@
+# Local testing: extends official WordPress with Liftz theme
+# Uses official image (more reliable than Bitnami for local dev)
+
+FROM docker.io/library/wordpress:apache
+
+# Copy Liftz theme into WordPress themes directory
+COPY --chown=www-data:www-data . /var/www/html/wp-content/themes/liftz/

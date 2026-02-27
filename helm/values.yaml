@@ -1,6 +1,13 @@
 # Brogram WordPress - deploy via Argo CD or: helm install brogram ./helm -n brogram --create-namespace -f helm/values.yaml
 
 wordpress:
+  # Custom image with Liftz theme (built by GitHub Actions)
+  image:
+    registry: ghcr.io
+    repository: shoebox-studios/dannyliftz-wp
+    tag: latest
+    pullPolicy: Always
+
   wordpressUsername: dannyliftz
   wordpressPassword: Dan
   wordpressEmail: drsickels@gmail.com
