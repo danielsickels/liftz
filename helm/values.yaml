@@ -1,5 +1,10 @@
 # Brogram WordPress - deploy via Argo CD or: helm install brogram ./helm -n brogram --create-namespace -f helm/values.yaml
 
+# Required to use custom image (Bitnami blocks non-Bitnami images by default)
+global:
+  security:
+    allowInsecureImages: true
+
 wordpress:
   # Custom image with Liftz theme (built by GitHub Actions)
   image:
