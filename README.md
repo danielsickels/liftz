@@ -6,4 +6,4 @@ A proof-of-concept WordPress theme that turns a 30-day workout program (Brogram)
 
 [Brogram](https://brogram.dannysickels.com/brogram/) — update the URL to your WordPress install
 
-test
+test2
