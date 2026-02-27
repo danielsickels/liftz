@@ -18,7 +18,7 @@ wordpress:
   # it's an existing install (has wp-config) so we don't trigger broken restore.
   initContainers:
     - name: sync-liftz-theme
-      image: ghcr.io/shoebox-studios/dannyliftz-wp:Poop1
+      image: ghcr.io/shoebox-studios/dannyliftz-wp:Latest
       imagePullPolicy: Always
       command:
         - sh
@@ -42,13 +42,6 @@ wordpress:
   wordpressPassword: Dan
   wordpressEmail: drsickels@gmail.com
 
-  # Ensure correct URLs for REST API (article: wrong URLs break publishing)
-  # Required when behind TLS-terminating Istio; prevents "publishing failed"
-  wordpressExtraConfigContent: |
-    define('WP_HOME', 'https://brogram.dannysickels.com');
-    define('WP_SITEURL', 'https://brogram.dannysickels.com');
-    define('WP_MEMORY_LIMIT', '256M');
-
   # Give WordPress more time to start (Bitnami install can take 60+ seconds)
   livenessProbe:
     enabled: true
@@ -56,7 +49,7 @@ wordpress:
     periodSeconds: 20
   readinessProbe:
     enabled: true
-    initialDelaySeconds: 120
+    initialDelaySeconds: 60
     periodSeconds: 20
 
   ingress:
