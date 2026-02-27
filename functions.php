@@ -21,13 +21,46 @@ add_action('wp', function () {
 
 /**
  * Close session after Brogram page renders (we're done reading).
- * Releases the lock early; also helps if any late loopback runs.
  */
 add_action('wp_footer', function () {
     if (is_page(['brogram', 'brogram-intro']) && session_id()) {
         session_write_close();
     }
 }, 999);
+
+/**
+ * Before any outgoing HTTP request: close session (prevents loopback deadlock)
+ * and rewrite loopback URL to 127.0.0.1 (pods often can't reach external hostname).
+ */
+add_filter('pre_http_request', function ($preempt, $args, $url) {
+    static $in_loopback = false;
+    if ($in_loopback) {
+        return $preempt;
+    }
+
+    if (session_id()) {
+        session_write_close();
+    }
+
+    $site_host = parse_url(home_url(), PHP_URL_HOST);
+    $req_host = parse_url($url, PHP_URL_HOST);
+    if ($site_host && $req_host && strtolower($site_host) === strtolower($req_host)) {
+        $in_loopback = true;
+        $parsed = parse_url($url);
+        $scheme = $parsed['scheme'] ?? 'http';
+        $port = $parsed['port'] ?? ('https' === $scheme ? 443 : 80);
+        $internal_port = (80 === $port) ? 8080 : ((443 === $port) ? 8443 : $port);
+        $new_url = ($parsed['scheme'] ?? 'http') . '://127.0.0.1:' . $internal_port
+            . ($parsed['path'] ?? '')
+            . (isset($parsed['query']) ? '?' . $parsed['query'] : '');
+        $args['headers'] = array_merge($args['headers'] ?? [], ['Host' => $site_host]);
+        $result = wp_remote_request($new_url, $args);
+        $in_loopback = false;
+        return $result;
+    }
+
+    return $preempt;
+}, 0, 3);
 
 /**
  * Handle Brogram form submission (Save & Exit / Complete)
