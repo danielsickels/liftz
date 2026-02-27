@@ -1,0 +1,11 @@
+.git
+.gitignore
+helm
+deploy
+README.md
+*.md
+Dockerfile
+Dockerfile.prod
+.dockerignore
+run.sh
+docker-compose.yml

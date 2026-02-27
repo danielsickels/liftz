@@ -1,0 +1,11 @@
+# Liftz theme image - used by Helm init container (ghcr.io/shoebox-studios/dannyliftz-wp)
+# Theme is copied to path expected by Bitnami WordPress init container
+FROM alpine:3.19
+
+RUN mkdir -p /opt/bitnami/wordpress/wp-content/themes/liftz
+
+# Copy theme files (excludes helm, deploy, .git via .dockerignore)
+COPY brogram.css brogram.js functions.php header.php footer.php index.php page.php page-brogram.php style.css \
+    /opt/bitnami/wordpress/wp-content/themes/liftz/
+COPY inc/ /opt/bitnami/wordpress/wp-content/themes/liftz/inc/
+COPY template-parts/ /opt/bitnami/wordpress/wp-content/themes/liftz/template-parts/
