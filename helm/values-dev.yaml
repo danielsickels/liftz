@@ -1,0 +1,4 @@
+# Development overrides - use with: helm install brogram ./helm -f helm/values.yaml -f helm/values-dev.yaml
+# For production, create a Secret and set:
+#   wordpress.existingSecret: my-wordpress-secret  (must contain key: wordpress-password)
+#   wordpress.mariadb.auth.existingSecret: my-mariadb-secret  (keys: mariadb-root-password, mariadb-password)
