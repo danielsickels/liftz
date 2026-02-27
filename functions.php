@@ -9,9 +9,9 @@ require get_template_directory() . '/inc/brogram-helpers.php';
 /**
  * Add CORS header to allow cross-origin requests
  */
-add_action('init', function () {
-    header('Access-Control-Allow-Origin: *');
-});
+// add_action('init', function () {
+//     header('Access-Control-Allow-Origin: *');
+// });
 
 /**
  * Start session for Brogram progress (guests only; logged-in users use user meta)
